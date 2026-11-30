@@ -53,14 +53,27 @@ V0.1 回答一次后退出。多轮版本输入 `/exit` 退出。每章的图、
 
 每章先引入一个具体问题，再说明解决方法。读完流程图，可展开手写步骤，运行程序检验结果。15 章均已验收，最后一章是 V1.0。可安装的 CLI 作为独立构建项目维护。
 
-## 目录
+## 项目结构
 
-| 路径 | 用途 |
-| --- | --- |
-| `learning-versions/` | 15 个独立版本快照与学习指南 |
-| `learning-versions/assets/` | V0.1–V1.0 的章节流程图 |
-| `v1.1-cli/` | 可安装的 `micro-pi` 源码、构建配置与验收测试 |
-| `docs/` | 项目设计、验收记录和封面 |
-| `sessions/`、`runs/` | 教程运行时生成的消息历史与断点状态，已被 Git 忽略 |
+~~~text
+learn-pi/
+├── learning-versions/              # 15 个可独立运行的教程快照
+│   ├── README.md                    # 问题、方案、流程图与验收
+│   ├── assets/                      # 15 张章节流程图
+│   ├── 01_v0.1_first_llm_call/       # 起点
+│   ├── …
+│   └── 15_v1.0_micro_pi_core/        # 教程的最终版本
+├── v1.1-cli/                        # 可安装的 micro-pi CLI
+│   ├── README.md                    # 安装与使用说明
+│   ├── pyproject.toml               # 打包配置与命令入口
+│   ├── src/micro_pi/                # CLI 源码与内置资源
+│   └── tests/                       # 安装与运行验收
+├── docs/                            # 项目设计、验收记录和封面
+├── .github/workflows/micro-pi-cli.yml # 构建与验收 wheel
+├── .env.example                     # 教程模型配置模板
+└── requirements.txt                 # 教程依赖
+~~~
+
+教程从 V0.7 起将会话保存在 `sessions/`，V0.14 起将断点保存在 `runs/`。安装版 CLI 在启动目录的 `.micro-pi/` 中单独保存会话与断点。[CLI 配置与运行数据](v1.1-cli/README.md#配置与运行数据)
 
 欢迎通过 Issue 或 Pull Request 提交可复现的教程问题、缺失的前置步骤或更清晰的例子。项目使用 [MIT License](LICENSE)。
