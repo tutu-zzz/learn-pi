@@ -5,14 +5,8 @@ description: Review code, explain its execution flow with a simple text flowchar
 
 # Code Review
 
-When reviewing code:
+1. Read the requested file.
+2. Trace the main path from entry to result. Include decisions or loops that affect the outcome.
+3. Check correctness and error handling along that path.
 
-1. Read the target file.
-2. Identify the main execution flow.
-3. Check correctness and error handling.
-4. Report findings clearly.
-
-Always include:
-
-1. A simple text flowchart using arrows.
-2. A short findings list.
+Return a short text flowchart using arrows and a brief list of findings. Point to the relevant code for each finding. If there are no issues, say so.
