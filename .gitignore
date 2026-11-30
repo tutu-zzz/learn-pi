@@ -6,8 +6,8 @@ __pycache__/
 *.py[cod]
 .venv/
 *.egg-info/
-/cli/build/
-/cli/dist/
+/v1.1-cli/build/
+/v1.1-cli/dist/
 
 # Runtime session data
 /sessions/
